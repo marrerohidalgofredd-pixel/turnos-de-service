@@ -17,17 +17,17 @@ export function crearTurnosEjemplo(hoy: Date): Turno[] {
   const push = (i: number, fecha: string, hora: number) =>
     turnos.push({
       id: `ej-${i}`,
-      nombre: NOMBRES[i],
-      vehiculo: AUTOS[i % 4],
-      servicioId: SERVICIOS_EJEMPLO[i % 4].id,
+      nombre: NOMBRES[i]!,
+      vehiculo: AUTOS[i % 4]!,
+      servicioId: SERVICIOS_EJEMPLO[i % 4]!.id,
       fecha,
       hora,
       espera: i % 3 !== 0,
       chicos: i % 3 !== 0 ? i % 3 : 0,
     });
   // Hora agotada: mañana hábil 9:00 con 3 turnos
-  for (let i = 0; i < 3; i++) push(i, dias[0], 9);
+  for (let i = 0; i < 3; i++) push(i, dias[0]!, 9);
   const resto = [10, 11, 8, 14, 15, 10, 9, 11, 16, 8, 10];
-  for (let i = 3; i < 14; i++) push(i, dias[Math.floor((i - 3) / 3) % dias.length], resto[i - 3]);
+  for (let i = 3; i < 14; i++) push(i, dias[Math.floor((i - 3) / 3) % dias.length]!, resto[i - 3]!);
   return turnos;
 }
