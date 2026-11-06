@@ -4,8 +4,7 @@ import { Coffee, Eye, EyeOff, KeyRound, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Vacio } from "@/components/SiteHeader";
-import { ADMIN_PASSWORD } from "@/lib/config";
-import { cancelarTurno, reiniciarDatos, setAdmin, useStore } from "@/lib/store";
+import { cambiarClave, claveActual, cancelarTurno, reiniciarDatos, setAdmin, useStore } from "@/lib/store";
 import { formatoHora, personasEnSala, toISO } from "@/lib/slots";
 
 export const Route = createFileRoute("/admin")({
@@ -35,10 +34,10 @@ function Admin() {
   if (!admin)
     return (
       <form className="mx-auto mt-8 max-w-sm space-y-3 rounded-2xl bg-card p-6 shadow-card"
-        onSubmit={(e) => { e.preventDefault(); if (clave === ADMIN_PASSWORD) setAdmin(true); else setErr(true); }}>
+        onSubmit={(e) => { e.preventDefault(); if (clave === claveActual()) setAdmin(true); else setErr(true); }}>
         <h1 className="font-display text-xl font-bold">Panel del encargado</h1>
         <div className="relative">
-          <Input type={ver ? "text" : "password"} placeholder={ADMIN_PASSWORD} value={clave} onChange={(e) => setClave(e.target.value)} aria-label="Clave" className="pr-10 placeholder:text-muted-foreground/60" />
+          <Input type={ver ? "text" : "password"} placeholder="Clave" value={clave} onChange={(e) => setClave(e.target.value)} aria-label="Clave" className="pr-10" />
           <button type="button" onClick={() => setVer(!ver)} aria-label={ver ? "Ocultar clave" : "Ver clave"} className="absolute inset-y-0 right-0 grid w-10 place-items-center text-muted-foreground hover:text-foreground">
             {ver ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -73,10 +72,34 @@ function Admin() {
           </div>
         ))}
       </div>
+      <CambiarClave />
       <div className="mt-8 flex justify-between text-sm">
         <button className="text-muted-foreground underline" onClick={() => { if (confirm("¿Volver a los datos de ejemplo?")) reiniciarDatos(); }}>Reiniciar datos de ejemplo</button>
         <button className="text-muted-foreground underline" onClick={() => setAdmin(false)}>Salir</button>
       </div>
     </div>
+  );
+}
+
+function CambiarClave() {
+  const [actual, setActual] = useState("");
+  const [nueva, setNueva] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null);
+  return (
+    <form className="mt-8 space-y-3 rounded-2xl bg-card p-5 shadow-card"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (actual !== claveActual()) return setMsg({ ok: false, t: "La clave actual no coincide" });
+        if (nueva.trim().length < 4) return setMsg({ ok: false, t: "La nueva clave debe tener al menos 4 caracteres" });
+        cambiarClave(nueva.trim());
+        setActual(""); setNueva("");
+        setMsg({ ok: true, t: "Clave cambiada" });
+      }}>
+      <h2 className="font-display text-lg font-semibold">Cambiar clave del panel</h2>
+      <Input type="password" placeholder="Clave actual" aria-label="Clave actual" value={actual} onChange={(e) => setActual(e.target.value)} />
+      <Input type="password" placeholder="Nueva clave" aria-label="Nueva clave" value={nueva} onChange={(e) => setNueva(e.target.value)} />
+      {msg && <p className={`text-sm ${msg.ok ? "text-primary" : "text-destructive"}`}>{msg.t}</p>}
+      <Button type="submit" variant="outline" className="rounded-xl">Guardar nueva clave</Button>
+    </form>
   );
 }

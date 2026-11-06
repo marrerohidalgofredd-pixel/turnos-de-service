@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { crearTurnosEjemplo, SERVICIOS_EJEMPLO } from "./seed";
+import { ADMIN_PASSWORD } from "./config";
 import type { Servicio, Turno } from "./slots";
 
 const K_SERV = "ts.servicios";
@@ -85,4 +86,12 @@ export function setAdmin(ok: boolean) {
   if (ok) sessionStorage.setItem(K_ADMIN, "1");
   else sessionStorage.removeItem(K_ADMIN);
   window.dispatchEvent(new Event(EVT));
+}
+
+const K_CLAVE = "ts.clave";
+export function claveActual(): string {
+  return localStorage.getItem(K_CLAVE) || ADMIN_PASSWORD;
+}
+export function cambiarClave(nueva: string) {
+  localStorage.setItem(K_CLAVE, nueva);
 }
