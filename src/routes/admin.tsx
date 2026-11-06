@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Coffee, KeyRound, Users } from "lucide-react";
+import { Coffee, Eye, EyeOff, KeyRound, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Vacio } from "@/components/SiteHeader";
@@ -27,6 +27,7 @@ function Admin() {
   const { listo, admin, turnos, servicios } = useStore();
   const [clave, setClave] = useState("");
   const [err, setErr] = useState(false);
+  const [ver, setVer] = useState(false);
   const [fecha, setFecha] = useState("");
   useEffect(() => setFecha(toISO(new Date())), []);
   if (!listo) return null;
@@ -36,7 +37,12 @@ function Admin() {
       <form className="mx-auto mt-8 max-w-sm space-y-3 rounded-2xl bg-card p-6 shadow-card"
         onSubmit={(e) => { e.preventDefault(); if (clave === ADMIN_PASSWORD) setAdmin(true); else setErr(true); }}>
         <h1 className="font-display text-xl font-bold">Panel del encargado</h1>
-        <Input type="password" placeholder="Clave" value={clave} onChange={(e) => setClave(e.target.value)} aria-label="Clave" />
+        <div className="relative">
+          <Input type={ver ? "text" : "password"} placeholder={ADMIN_PASSWORD} value={clave} onChange={(e) => setClave(e.target.value)} aria-label="Clave" className="pr-10 placeholder:text-muted-foreground/60" />
+          <button type="button" onClick={() => setVer(!ver)} aria-label={ver ? "Ocultar clave" : "Ver clave"} className="absolute inset-y-0 right-0 grid w-10 place-items-center text-muted-foreground hover:text-foreground">
+            {ver ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </div>
         {err && <p className="text-sm text-destructive">Clave incorrecta</p>}
         <Button type="submit" className="w-full rounded-xl">Entrar</Button>
       </form>
