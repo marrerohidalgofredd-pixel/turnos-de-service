@@ -1,29 +1,29 @@
-# Welcome to your Lovable project
+# Turnos de service
 
-This project was built with [Lovable](https://lovable.dev).
+App para que una familia reserve el service del auto y avise si espera en el local, con panel para el encargado.
 
-## Build with Lovable
+## Cómo correr
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+bun install
+bun run dev      # abre http://localhost:8080
+bunx vitest run  # pruebas de reglas de cupos y sala
 ```
 
-## Built with
+## Datos
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Todo se guarda en el navegador (localStorage). En el primer arranque se cargan **datos de ejemplo**:
+- 4 servicios (`src/lib/seed.ts`).
+- 14 turnos de ejemplo en los próximos días hábiles, con una hora agotada (mañana hábil 09:00).
+
+Para volver a los datos de ejemplo: panel `/admin` → "Reiniciar datos de ejemplo".
+
+## Clave del panel
+
+El panel está en `/admin`. La clave por defecto es `taller2026`. Para cambiarla, editá `ADMIN_PASSWORD` en `src/lib/config.ts`.
+Es un candado simple dentro del navegador, no una seguridad real.
+
+## Reglas
+
+- Cada hora tiene 3 lugares; cada auto ocupa un lugar en su hora de entrada.
+- Lunes a viernes 8 a 17, sábados 8 a 12, domingos cerrado. No se ofrecen horas pasadas de hoy.
