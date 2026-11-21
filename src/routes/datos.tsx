@@ -41,8 +41,10 @@ function Datos() {
     if (!nombre.trim() || !vehiculo.trim() || espera === null) return setError("Completá nombre, vehículo y si esperás.");
     if (lugaresRestantes(turnos, fecha!, hora!) === 0) return setError("Esa hora se acaba de llenar. Elegí otra.");
     const id = crypto.randomUUID();
-    agregarTurno({ id, nombre: nombre.trim(), vehiculo: vehiculo.trim(), servicioId: servicio!.id, fecha: fecha!, hora: hora!, espera, chicos: espera ? chicos : 0 });
-    nav({ to: "/confirmacion" }).then(() => setBorrador({ ultimoTurnoId: id }));
+    const resultado = agregarTurno({ id, nombre: nombre.trim(), vehiculo: vehiculo.trim(), servicioId: servicio!.id, fecha: fecha!, hora: hora!, espera, chicos: espera ? chicos : 0 });
+    if (!resultado.ok) return setError("Otra pestaña acaba de ocupar el último lugar. Elegí otra hora.");
+    setBorrador({ ultimoTurnoId: id });
+    nav({ to: "/confirmacion" });
   }
 
   const opt = (sel: boolean) => `flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-4 text-sm font-semibold ${sel ? "border-primary bg-muted" : "border-border bg-card"}`;

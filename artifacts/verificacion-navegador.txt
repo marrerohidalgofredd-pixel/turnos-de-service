@@ -1,0 +1,12 @@
+Verificación funcional con Playwright — 21/11/2026
+Viewport: 360 x 1000 px
+
+OK cancelar + deshacer + rehacer
+OK Worker: 24.000 pruebas, semilla 20261121, 110 celdas, checksum 6a3e88fa
+OK Worker: 0,074 s; total desde pantalla 0,110 s; mayor pausa del latido 25,4 ms
+OK estado al instante anterior a carga inicial: 0 turnos
+OK persistencia al recargar
+OK sincronización de cancelación entre pestañas
+OK conflicto por último lugar: una confirmación y un aviso; ocupación final exacta 3
+OK celular 360 px: ancho del documento 360 px
+OK errores de consola: 0

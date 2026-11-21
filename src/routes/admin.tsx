@@ -4,6 +4,7 @@ import { Coffee, Eye, EyeOff, KeyRound, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Vacio } from "@/components/SiteHeader";
+import { RevisionTecnica } from "@/components/RevisionTecnica";
 import { cambiarClave, claveActual, cancelarTurno, reiniciarDatos, setAdmin, useStore } from "@/lib/store";
 import { formatoHora, personasEnSala, toISO } from "@/lib/slots";
 
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/admin")({
 });
 
 function Admin() {
-  const { listo, admin, turnos, servicios } = useStore();
+  const { listo, admin, turnos, servicios, registro, historial } = useStore();
   const [clave, setClave] = useState("");
   const [err, setErr] = useState(false);
   const [ver, setVer] = useState(false);
@@ -72,6 +73,7 @@ function Admin() {
           </div>
         ))}
       </div>
+      <RevisionTecnica registro={registro} historial={historial} />
       <CambiarClave />
       <div className="mt-8 flex justify-between text-sm">
         <button className="text-muted-foreground underline" onClick={() => { if (confirm("¿Volver a los datos de ejemplo?")) reiniciarDatos(); }}>Reiniciar datos de ejemplo</button>

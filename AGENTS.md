@@ -31,3 +31,4 @@ use the editor.
 
 ## Project rules
 - All app data lives in browser localStorage via src/lib/store.ts; pure booking rules live in src/lib/slots.ts so they stay testable.
+- Shared booking mutations use the deterministic operation log in src/lib/historial.ts so undo/redo, time travel and cross-tab conflict resolution all reproduce the same state; synthetic load stays in a Web Worker to keep the UI responsive.
